@@ -87,19 +87,19 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col font-sans selection:bg-gold selection:text-black">
+    <div className="min-h-screen flex flex-col font-sans selection:bg-gold selection:text-black overflow-x-hidden">
       {/* Header - Homirx Style */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 py-5 transition-all duration-500 px-6 md:px-16 flex justify-between items-center ${scrolled ? 'bg-[#081226]/95 backdrop-blur-xl shadow-2xl py-3' : 'bg-transparent text-white'}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-50 py-3 md:py-5 transition-all duration-500 px-4 md:px-16 flex justify-between items-center ${scrolled ? 'bg-[#081226]/95 backdrop-blur-xl shadow-2xl py-2 md:py-3' : 'bg-transparent text-white'}`}>
         <div 
-          className="flex items-center gap-3 cursor-pointer group" 
+          className="flex items-center gap-2 md:gap-3 cursor-pointer group" 
           onClick={() => navigateTo('home')}
         >
-          <div className="w-12 h-12 gold-bg flex items-center justify-center text-slate-900 rounded-xl font-black text-xl shadow-lg group-hover:scale-110 transition-transform">
+          <div className="w-10 h-10 md:w-12 md:h-12 gold-bg flex items-center justify-center text-slate-900 rounded-xl font-black text-lg md:text-xl shadow-lg group-hover:scale-110 transition-transform">
             M
           </div>
           <div className="flex flex-col">
-            <span className="text-xl font-serif font-black tracking-tighter text-white">MINISLEONIA</span>
-            <span className="text-[10px] text-gold font-bold tracking-[0.4em] -mt-1 opacity-80 uppercase">House Portal</span>
+            <span className="text-lg md:text-xl font-serif font-black tracking-tighter text-white uppercase">MINISLEONIA</span>
+            <span className="text-[8px] md:text-[10px] text-gold font-bold tracking-[0.2em] md:tracking-[0.4em] -mt-1 opacity-80 uppercase">House Portal</span>
           </div>
         </div>
 
@@ -131,7 +131,7 @@ export default function App() {
       </nav>
 
       {/* Floating Actions */}
-      <div className="fixed bottom-6 left-6 z-[100] flex flex-col gap-3">
+      <div className="fixed bottom-4 left-4 md:bottom-6 md:left-6 z-[100] flex flex-col gap-3">
         <motion.button 
           whileHover={{ scale: 1.1 }}
           onClick={() => setIsBotOpen(true)}
@@ -189,7 +189,7 @@ export default function App() {
 
       {/* Hero-like Footer */}
       <footer className="bg-[#081226] text-white pt-24 pb-12 px-6 md:px-16 border-t border-white/5">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 md:gap-16">
           <div className="max-w-md space-y-8">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 gold-bg flex items-center justify-center text-slate-900 rounded-xl font-bold text-xl">M</div>
@@ -274,12 +274,12 @@ function HomeView({ navigateTo, properties, filter, setFilter }: { navigateTo: a
   return (
     <div className="overflow-hidden">
       {/* Hero Section - Homirx Look */}
-      <section className="relative h-[75vh] min-h-[550px] flex flex-col items-start justify-center px-6 md:px-24 overflow-hidden navy-section">
+      <section className="relative h-[80vh] md:h-[75vh] min-h-[500px] md:min-h-[550px] flex flex-col items-center md:items-start justify-center px-4 md:px-24 overflow-hidden navy-section">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-r from-[#081226] via-[#081226]/80 to-transparent z-10"></div>
           <img 
             src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
-            className="w-full h-full object-cover transition-transform duration-[20000ms] scale-125 animate-[pulse_10s_infinite]"
+            className="w-full h-full object-cover transition-transform duration-[20000ms] scale-150 md:scale-125 animate-[pulse_10s_infinite]"
             alt="Luxury Property"
           />
         </div>
@@ -287,44 +287,44 @@ function HomeView({ navigateTo, properties, filter, setFilter }: { navigateTo: a
         <motion.div 
           initial={{ opacity: 0, x: -100 }}
           animate={{ opacity: 1, x: 0 }}
-          className="z-20 max-w-4xl relative"
+          className="z-20 w-full max-w-4xl relative"
         >
           <motion.span 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="text-gold text-xs uppercase tracking-[6px] font-black mb-8 block"
+            className="text-gold text-[10px] md:text-xs uppercase tracking-[4px] md:tracking-[6px] font-black mb-6 md:mb-8 block"
           >
             Luxury Living Solutions
           </motion.span>
-          <h1 className="text-6xl md:text-8xl font-serif text-white mb-16 leading-[1.05] tracking-tighter">
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-serif text-white mb-10 md:mb-16 leading-[1.1] tracking-tighter">
             Encontre a sua <br/> <span className="font-bold italic">Casa de Sonho.</span>
           </h1>
           
-          <div className="glass p-3 rounded-2xl flex flex-col md:flex-row items-center gap-3 w-full max-w-5xl shadow-2xl">
+          <div className="glass p-2 md:p-3 rounded-2xl flex flex-col md:flex-row items-center gap-2 md:gap-3 w-full max-w-5xl shadow-2xl">
             <div className="flex-1 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 w-full font-bold">
-              <div className="px-8 py-4">
-                <label className="block text-[10px] uppercase tracking-widest text-[#D4AF37] mb-2 font-black">Localização</label>
-                <select className="bg-transparent w-full focus:outline-none text-sm font-bold text-white appearance-none cursor-pointer">
+              <div className="px-4 md:px-8 py-3 md:py-4">
+                <label className="block text-[8px] md:text-[10px] uppercase tracking-widest text-[#D4AF37] mb-1 md:mb-2 font-black">Localização</label>
+                <select className="bg-transparent w-full focus:outline-none text-xs md:text-sm font-bold text-white appearance-none cursor-pointer">
                   <option className="bg-[#081226]">Todas as Províncias</option>
                   {ANGOLA_PROVINCES.map(p => <option key={p} value={p} className="bg-[#081226]">{p}</option>)}
                 </select>
               </div>
-              <div className="px-8 py-4">
-                <label className="block text-[10px] uppercase tracking-widest text-[#D4AF37] mb-2 font-black">Finalidade</label>
-                <select className="bg-transparent w-full focus:outline-none text-sm font-bold text-white appearance-none cursor-pointer">
+              <div className="px-4 md:px-8 py-3 md:py-4">
+                <label className="block text-[8px] md:text-[10px] uppercase tracking-widest text-[#D4AF37] mb-1 md:mb-2 font-black">Finalidade</label>
+                <select className="bg-transparent w-full focus:outline-none text-xs md:text-sm font-bold text-white appearance-none cursor-pointer">
                   <option className="bg-[#081226]">Arrendamento</option>
                   <option className="bg-[#081226]">Venda de Imóveis</option>
                 </select>
               </div>
-              <div className="px-8 py-4">
-                <label className="block text-[10px] uppercase tracking-widest text-[#D4AF37] mb-2 font-black">Palavra-chave</label>
-                <input type="text" placeholder="Ex: Vivenda T4" className="bg-transparent w-full focus:outline-none text-sm font-bold placeholder:text-white/30 text-white" />
+              <div className="px-4 md:px-8 py-3 md:py-4">
+                <label className="block text-[8px] md:text-[10px] uppercase tracking-widest text-[#D4AF37] mb-1 md:mb-2 font-black">Palavra-chave</label>
+                <input type="text" placeholder="Ex: Vivenda T4" className="bg-transparent w-full focus:outline-none text-xs md:text-sm font-bold placeholder:text-white/30 text-white" />
               </div>
             </div>
             <button 
               onClick={() => navigateTo('search')}
-              className="gold-bg text-slate-950 h-16 md:h-20 px-12 rounded-xl font-black uppercase text-xs tracking-[3px] hover:brightness-110 shadow-2xl shadow-gold/30 w-full md:w-auto transition-all"
+              className="gold-bg text-slate-950 h-14 md:h-20 px-8 md:px-12 rounded-xl font-black uppercase text-[10px] md:text-xs tracking-[2px] md:tracking-[3px] hover:brightness-110 shadow-2xl shadow-gold/30 w-full md:w-auto transition-all"
             >
               PESQUISAR
             </button>
@@ -333,14 +333,14 @@ function HomeView({ navigateTo, properties, filter, setFilter }: { navigateTo: a
       </section>
 
       {/* Core Pillars Section */}
-      <section className="bg-[#081226] py-16 px-6 relative overflow-hidden">
+      <section className="bg-[#081226] py-16 md:py-24 px-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-[120px] -mr-48 -mt-48"></div>
-        <div className="max-w-7xl mx-auto text-center mb-12">
-          <p className="text-gold text-[10px] uppercase tracking-[6px] font-black mb-6">Pilhares da Minisleonia</p>
-          <h2 className="text-5xl text-white font-serif tracking-tighter">Segurança & Qualidade</h2>
+        <div className="max-w-7xl mx-auto text-center mb-12 md:mb-20">
+          <p className="text-gold text-[10px] uppercase tracking-[4px] md:tracking-[6px] font-black mb-4 md:mb-6">Pilhares da Minisleonia</p>
+          <h2 className="text-4xl md:text-6xl text-white font-serif tracking-tighter">Segurança & Qualidade</h2>
         </div>
         
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 relative z-10">
           {[
             { id: 1, label: 'Segurança Total', desc: 'Verificação rigorosa anti-fraude.', icon: <ShieldCheck size={40}/> },
             { id: 2, label: 'Qualidade Premium', desc: 'Apenas os melhores imóveis selecionados.', icon: <CheckCircle size={40}/> },
@@ -364,23 +364,23 @@ function HomeView({ navigateTo, properties, filter, setFilter }: { navigateTo: a
       </section>
 
       {/* Listings Section - White Background */}
-      <section className="bg-white py-16 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-end mb-12 gap-8">
-          <div className="space-y-4 text-slate-900">
+      <section className="bg-white py-16 md:py-24 px-4 md:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-20 gap-8">
+          <div className="space-y-4 text-slate-900 border-l-4 border-gold pl-6">
              <p className="text-gold text-[10px] uppercase tracking-[6px] font-black uppercase">Listas Exclusivas</p>
-             <h2 className="text-5xl md:text-6xl text-slate-900 font-serif tracking-tighter">Encontre Imóveis de Luxo <br/> na sua Área Preferida</h2>
+             <h2 className="text-4xl md:text-6xl text-slate-900 font-serif tracking-tighter leading-tight font-black uppercase">Encontre Imóveis <br className="hidden md:block"/> de Luxo em Angola</h2>
           </div>
-          <div className="flex gap-4 p-2 bg-slate-50 rounded-2xl shadow-sm">
+          <div className="flex gap-2 p-1.5 bg-slate-50 rounded-2xl shadow-sm border border-slate-100">
              <button 
                onClick={() => setFilter({...filter, type: 'venda'})}
-               className={`px-10 py-4 rounded-xl text-xs font-black uppercase tracking-[2px] shadow-xl ${filter.type === 'venda' ? 'bg-slate-900 text-white' : 'text-slate-400'}`}>Venda</button>
+               className={`px-6 md:px-10 py-3 md:py-4 rounded-xl text-[10px] md:text-xs font-black uppercase tracking-[2px] transition-all ${filter.type === 'venda' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400'}`}>Venda</button>
              <button 
                onClick={() => setFilter({...filter, type: 'aluguer'})}
-               className={`px-10 py-4 rounded-xl text-xs font-black uppercase tracking-[2px] shadow-xl ${filter.type === 'aluguer' ? 'bg-slate-900 text-white' : 'text-slate-400'}`}>Aluguer</button>
+               className={`px-6 md:px-10 py-3 md:py-4 rounded-xl text-[10px] md:text-xs font-black uppercase tracking-[2px] transition-all ${filter.type === 'aluguer' ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400'}`}>Aluguer</button>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
           {featured.length > 0 ? (
             featured.map(prop => (
               <PropertyCard key={prop.id} property={prop} onClick={() => navigateTo('detail', prop)} />
@@ -397,25 +397,25 @@ function HomeView({ navigateTo, properties, filter, setFilter }: { navigateTo: a
       </section>
 
       {/* CEO Section - Highlighting Minelma Morais and Leonardo Samunhumbe */}
-      <section className="bg-slate-50 py-16 px-6 school-card-texture">
-         <div className="max-w-7xl mx-auto text-center mb-12 space-y-4">
-            <p className="text-gold text-[10px] uppercase tracking-[8px] font-black underline decoration-gold/30 underline-offset-8">Leadership Excellence</p>
-            <h2 className="text-5xl md:text-7xl font-serif text-slate-900 tracking-tighter">Conheça os Nossos <span className="italic font-light">Fundadores</span></h2>
+      <section className="bg-slate-50 py-16 md:py-24 px-6 school-card-texture">
+         <div className="max-w-7xl mx-auto text-center mb-12 md:mb-20 space-y-4">
+            <p className="text-gold text-[10px] uppercase tracking-[6px] md:tracking-[8px] font-black underline decoration-gold/30 underline-offset-8">Leadership Excellence</p>
+            <h2 className="text-4xl md:text-7xl font-serif text-slate-900 tracking-tighter">Conheça os Nossos <span className="italic font-light">Fundadores</span></h2>
          </div>
 
-         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
             <motion.div 
               whileHover={{ y: -10 }}
-              className="bg-white rounded-[40px] p-8 shadow-2xl flex flex-col items-center text-center space-y-6 group"
+              className="bg-white rounded-[32px] md:rounded-[40px] p-6 md:p-8 shadow-2xl flex flex-col items-center text-center space-y-6 group"
             >
-               <div className="w-48 h-48 rounded-3xl bg-slate-50 shadow-2xl gold-border-4 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                  <User size={80} className="text-slate-200" />
+               <div className="w-32 h-32 md:w-48 md:h-48 rounded-2xl md:rounded-3xl bg-slate-50 shadow-2xl gold-border-4 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                  <User size={60} className="text-slate-200" />
                </div>
                <div>
-                  <h3 className="text-3xl font-serif text-slate-900 tracking-tight font-black">LEONARDO <span className="text-gold">SAMUNHUMBE</span></h3>
-                  <p className="text-[10px] font-black uppercase tracking-[3px] text-slate-400 mt-2">CEO & Visionário Fundador</p>
+                  <h3 className="text-xl md:text-3xl font-serif text-slate-900 tracking-tight font-black uppercase">LEONARDO <span className="text-gold">SAMUNHUMBE</span></h3>
+                  <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[2px] md:tracking-[3px] text-slate-400 mt-2">CEO & Visionário Fundador</p>
                </div>
-               <p className="text-sm text-slate-500 leading-relaxed italic">"O segredo do luxo não está no preço, mas na exclusividade da experiência."</p>
+               <p className="text-xs md:text-sm text-slate-500 leading-relaxed italic">"O segredo do luxo não está no preço, mas na exclusividade da experiência."</p>
                <div className="flex gap-4 pt-4">
                   <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-gold transition-colors"><Phone size={16}/></div>
                   <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-gold transition-colors"><MessageCircle size={16}/></div>
@@ -424,16 +424,16 @@ function HomeView({ navigateTo, properties, filter, setFilter }: { navigateTo: a
 
             <motion.div 
               whileHover={{ y: -10 }}
-              className="bg-white rounded-[40px] p-8 shadow-2xl flex flex-col items-center text-center space-y-6 group"
+              className="bg-white rounded-[32px] md:rounded-[40px] p-6 md:p-8 shadow-2xl flex flex-col items-center text-center space-y-6 group"
             >
-               <div className="w-48 h-48 rounded-3xl bg-slate-50 shadow-2xl gold-border-4 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                  <User size={80} className="text-slate-200" />
+               <div className="w-32 h-32 md:w-48 md:h-48 rounded-2xl md:rounded-3xl bg-slate-50 shadow-2xl gold-border-4 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                  <User size={60} className="text-slate-200" />
                </div>
                <div>
-                  <h3 className="text-3xl font-serif text-slate-900 tracking-tight font-black">MINELMA <span className="text-gold">MORAIS</span></h3>
-                  <p className="text-[10px] font-black uppercase tracking-[3px] text-slate-400 mt-2">CEO & Diretora Executiva</p>
+                  <h3 className="text-xl md:text-3xl font-serif text-slate-900 tracking-tight font-black uppercase">MINELMA <span className="text-gold">MORAIS</span></h3>
+                  <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[2px] md:tracking-[3px] text-slate-400 mt-2">CEO & Diretora Executiva</p>
                </div>
-               <p className="text-sm text-slate-500 leading-relaxed italic">"Excelência e precisão em cada detalhe do seu futuro lar."</p>
+               <p className="text-xs md:text-sm text-slate-500 leading-relaxed italic">"Excelência e precisão em cada detalhe do seu futuro lar."</p>
                <div className="flex gap-4 pt-4">
                   <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-gold transition-colors"><Phone size={16}/></div>
                   <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:text-gold transition-colors"><MessageCircle size={16}/></div>
@@ -456,31 +456,31 @@ function SearchView({ navigateTo, properties, filter, setFilter }: { navigateTo:
   });
 
   return (
-    <div className="bg-slate-50 min-h-screen pt-32 pb-16 px-6 md:px-16">
+    <div className="bg-slate-50 min-h-screen pt-24 md:pt-32 pb-16 px-4 md:px-16">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-16">
-           <div>
-              <p className="text-gold text-[10px] uppercase tracking-[6px] font-black mb-4">Filtrar Propriedades</p>
-              <h1 className="text-5xl md:text-6xl text-slate-900 font-serif tracking-tighter">Catálogo <span className="italic font-light">Angola</span></h1>
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 md:gap-8 mb-10 md:mb-16">
+           <div className="border-l-4 border-gold pl-6">
+              <p className="text-gold text-[10px] uppercase tracking-[6px] font-black mb-3">Filtrar Propriedades</p>
+              <h1 className="text-4xl md:text-6xl text-slate-900 font-serif tracking-tighter uppercase font-black">Catálogo <span className="italic font-light">Angola</span></h1>
            </div>
            
-           <div className="bg-white p-2 rounded-2xl shadow-xl flex flex-col md:flex-row gap-2 w-full lg:w-auto">
+           <div className="bg-white p-1.5 md:p-2 rounded-2xl md:rounded-3xl shadow-xl flex flex-col md:flex-row gap-2 w-full lg:w-auto border border-slate-100">
               <input 
                  type="text" 
                  placeholder="O que procura?"
-                 className="px-6 py-4 bg-slate-50 rounded-xl focus:outline-none text-sm font-bold text-slate-900 w-full md:w-64"
+                 className="px-6 py-3 md:py-4 bg-slate-50 rounded-xl md:rounded-2xl focus:outline-none text-xs md:text-sm font-bold text-slate-900 w-full md:w-64"
                  value={filter.query}
                  onChange={e => setFilter({...filter, query: e.target.value})}
               />
               <select 
-                 className="px-6 py-4 bg-slate-50 rounded-xl focus:outline-none text-sm font-bold text-slate-900 appearance-none cursor-pointer"
+                 className="px-6 py-3 md:py-4 bg-slate-50 rounded-xl md:rounded-2xl focus:outline-none text-xs md:text-sm font-bold text-slate-900 appearance-none cursor-pointer"
                  value={filter.province}
                  onChange={e => setFilter({...filter, province: e.target.value})}
               >
                  <option value="">Províncias</option>
                  {ANGOLA_PROVINCES.map(p => <option key={p} value={p}>{p}</option>)}
               </select>
-              <button className="px-10 py-4 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-[2px] hover:bg-slate-800 transition-all">FILTRAR</button>
+              <button className="px-10 py-3 md:py-4 bg-slate-900 text-white rounded-xl md:rounded-2xl text-[10px] md:text-xs font-black uppercase tracking-[2px] hover:bg-slate-800 transition-all">FILTRAR</button>
            </div>
         </div>
 
@@ -533,22 +533,24 @@ function DetailView({ property, navigateTo, user }: { property: Property, naviga
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen pt-32 pb-16 px-6 md:px-16 lg:px-24">
+    <div className="bg-slate-50 min-h-screen pt-24 md:pt-32 pb-16 px-4 md:px-16 lg:px-24">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16">
           
-          <div className="lg:col-span-12 mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+          <div className="lg:col-span-12 mb-6 md:mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8 border-b border-slate-200 pb-10">
              <div className="space-y-4">
-                <span className="text-gold text-[10px] uppercase tracking-[6px] font-black">{property.type === 'venda' ? 'Imóvel para Venda' : 'Imóvel para Arrendamento'}</span>
-                <h1 className="text-5xl md:text-7xl text-slate-900 font-serif tracking-tighter leading-none">{property.title}</h1>
+                <span className="text-gold text-[10px] md:text-xs uppercase tracking-[4px] md:tracking-[6px] font-black underline decoration-gold/30 underline-offset-4">{property.type === 'venda' ? 'Imóvel para Venda' : 'Imóvel para Arrendamento'}</span>
+                <h1 className="text-3xl sm:text-5xl md:text-7xl text-slate-900 font-serif tracking-tighter leading-tight font-black uppercase">{property.title}</h1>
                 <div className="flex items-center gap-3 text-slate-500">
-                   <MapPin size={18} className="text-gold" />
-                   <p className="text-sm font-bold uppercase tracking-widest">{property.location}, {property.province}</p>
+                   <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-gold">
+                      <MapPin size={16} />
+                   </div>
+                   <p className="text-[10px] md:text-xs font-black uppercase tracking-widest">{property.location}, {property.province}</p>
                 </div>
              </div>
-             <div className="text-right">
+             <div className="md:text-right w-full md:w-auto bg-white p-6 rounded-[32px] md:bg-transparent md:p-0">
                 <p className="text-[10px] uppercase tracking-[4px] text-slate-400 font-black mb-2">Preço Solicitado</p>
-                <div className="text-5xl text-slate-900 font-serif tracking-tighter italic">{formatPrice(property.price)}</div>
+                <div className="text-3xl md:text-5xl text-slate-900 font-serif tracking-tighter italic font-black text-gold">{formatPrice(property.price)}</div>
              </div>
           </div>
 
@@ -562,9 +564,9 @@ function DetailView({ property, navigateTo, user }: { property: Property, naviga
               )}
             </div>
 
-            <div className="grid grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
                {(property.images.slice(1, 5).length > 0 ? property.images.slice(1, 5) : [1,2,3,4]).map((img, i) => (
-                  <div key={i} className="aspect-square rounded-[32px] overflow-hidden bg-slate-200 border border-slate-100 hover:scale-105 transition-transform duration-500 shadow-xl cursor-zoom-in">
+                  <div key={i} className="aspect-square rounded-2xl md:rounded-[32px] overflow-hidden bg-slate-200 border border-slate-100 hover:scale-105 transition-transform duration-500 shadow-xl cursor-zoom-in">
                      <img src={typeof img === 'string' ? img : "https://images.unsplash.com/photo-1600566752355-3979ff104e47?auto=format&fit=crop&w=400"} className="w-full h-full object-cover" />
                   </div>
                ))}
@@ -729,14 +731,14 @@ function AdminView({ user }: { user: FirebaseUser | null }) {
 
   if (!isAdminLoggedIn) {
     return (
-      <div className="min-h-screen pt-40 pb-24 bg-slate-50 flex items-center justify-center px-6">
-        <div className="bg-white p-16 rounded-[48px] shadow-2xl w-full max-w-xl border border-slate-100">
-          <div className="flex flex-col items-center mb-12">
-             <div className="w-20 h-20 gold-bg rounded-[24px] flex items-center justify-center text-slate-900 mb-6 shadow-2xl">
-               <Lock size={32} />
+      <div className="min-h-screen pt-24 md:pt-40 pb-24 bg-slate-50 flex items-center justify-center px-4 md:px-6">
+        <div className="bg-white p-8 md:p-16 rounded-[32px] md:rounded-[48px] shadow-2xl w-full max-w-xl border border-slate-100">
+          <div className="flex flex-col items-center mb-8 md:mb-12">
+             <div className="w-16 h-16 md:w-20 md:h-20 gold-bg rounded-[20px] md:rounded-[24px] flex items-center justify-center text-slate-900 mb-6 shadow-2xl">
+               <Lock size={28} md:size={32} />
              </div>
-             <h2 className="text-4xl font-serif text-slate-900 tracking-tighter">Admin Portal</h2>
-             <p className="text-[10px] text-slate-400 uppercase tracking-[4px] font-black mt-3">Minisleonia House Access Only</p>
+             <h2 className="text-3xl md:text-4xl font-serif text-slate-900 tracking-tighter uppercase font-black">Admin Portal</h2>
+             <p className="text-[8px] md:text-[10px] text-slate-400 uppercase tracking-[2px] md:tracking-[4px] font-black mt-3">Minisleonia House Access Only</p>
           </div>
           <form onSubmit={login} className="space-y-6">
              <div className="space-y-4">
@@ -1267,7 +1269,7 @@ const AiBot = ({ isOpen, setIsOpen }: { isOpen: boolean, setIsOpen: (v: boolean)
                    )}
                    {messages.map((m, i) => (
                       <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                         <div className={`max-w-[80%] p-5 rounded-2xl text-xs font-medium leading-[1.6] ${m.role === 'user' ? 'bg-[#081226] text-white rounded-tr-none shadow-xl' : 'bg-slate-100 text-slate-800 rounded-tl-none'}`}>
+                         <div className={`max-w-[85%] md:max-w-[80%] p-4 md:p-5 rounded-2xl text-[11px] md:text-xs font-medium leading-[1.6] ${m.role === 'user' ? 'bg-[#081226] text-white rounded-tr-none shadow-xl' : 'bg-slate-100 text-slate-800 rounded-tl-none'}`}>
                             {m.text}
                          </div>
                       </div>
