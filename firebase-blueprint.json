@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "Representa um imóvel cadastrado no sistema",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "location": { "type": "string" },
+        "province": { "type": "string" },
+        "type": { "type": "string", "enum": ["aluguer", "venda"] },
+        "ownerName": { "type": "string" },
+        "ownerPhone": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "videos": { "type": "array", "items": { "type": "string" } },
+        "isSecure": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "price", "location", "province", "type", "ownerName", "ownerPhone"]
+    },
+    "ContactRequest": {
+      "title": "Contact Request",
+      "description": "Pedido de contacto de um cliente interessado num imóvel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "clientEmail": { "type": "string" },
+        "paymentProofUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "amount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "clientName", "clientPhone", "paymentProofUrl"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Coleção de imóveis publicados pelo admin"
+    },
+    "/contactRequests/{requestId}": {
+      "schema": "ContactRequest",
+      "description": "Coleção de pedidos de contacto e comprovativos de pagamento"
+    }
+  }
+}
